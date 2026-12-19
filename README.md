@@ -52,6 +52,15 @@ streamlit run app/command_center.py
 
 The default generator (`--children 20000 --months 24`) writes deterministic gzip-compressed CSVs under `data/generated/` (gitignored).
 
+### Interactive Notebooks & Helper Scripts
+
+- **Notebooks:**
+  - [`notebooks/01_data_and_semantics_lab.ipynb`](notebooks/01_data_and_semantics_lab.ipynb) — Generate synthetic data, inspect consent-gated health/education tables, compute `>= 10` district suppression, and inspect Knowledge Catalog glossary constraints.
+  - [`notebooks/02_consent_ledger_and_adk_lab.ipynb`](notebooks/02_consent_ledger_and_adk_lab.ipynb) — Exercise `ConsentActionLedger`, `consent_guardian` ADK callbacks, `proposal_hash` human approval, and idempotent writes.
+- **Scripts:**
+  - [`scripts/run_local_demo.ps1`](scripts/run_local_demo.ps1) / [`scripts/run_local_demo.sh`](scripts/run_local_demo.sh) — Run all tests, validate the glossary, generate a sample cohort, and launch the Streamlit Command Center.
+  - [`scripts/run_cloud_labs.ps1`](scripts/run_cloud_labs.ps1) / [`scripts/run_cloud_labs.sh`](scripts/run_cloud_labs.sh) — Parameterized BigQuery + GCS pipeline runner (`<PROJECT_ID>`, `us-central1`).
+
 ---
 
 ## Cloud Lab Path
@@ -80,6 +89,8 @@ nutrierudia/
 ├── docs/images/                  # Architecture diagram & Command Center screenshot
 ├── knowledge/                    # Sourced glossary, validator, and Open Knowledge Format bundle
 ├── lakehouse/                    # BigLake + Iceberg federation example config
+├── notebooks/                    # Runnable local Jupyter walkthroughs (Labs 1-5)
+├── scripts/                      # Cross-platform .ps1 and .sh runners
 ├── sql/                          # BigQuery feature prep, BQML models, and federated views
 ├── tests/                        # Unit & UI rendering tests (12 tests)
 └── toolbox/                      # MCP Toolbox BigQuery SQL tool definitions

@@ -9,6 +9,7 @@ blog/
 __pycache__/
 *.py[cod]
 data/generated/
+data/generated*/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
