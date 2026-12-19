@@ -1,0 +1,22 @@
+# Planning manifest only; create these federated catalogs through the Lakehouse console/API.
+# No credentials, endpoint secrets, or real records belong in this file.
+catalogs:
+  - id: education_gcp
+    provider: lakehouse_runtime_catalog
+    storage: cloud_storage_iceberg
+    namespace: education
+    data_scope: education
+    cache_remote_blocks: false
+  - id: health_aws
+    provider: aws_glue
+    region: replace-with-aws-region
+    warehouse: replace-with-aws-account-id
+    namespace: health
+    data_scope: health
+    cache_remote_blocks: false
+  - id: case_snowflake
+    provider: snowflake_horizon
+    region: replace-with-snowflake-region
+    namespace: case_management
+    data_scope: case_management
+    cache_remote_blocks: false

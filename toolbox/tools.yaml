@@ -1,0 +1,34 @@
+sources:
+  nutrition_bigquery:
+    kind: bigquery
+    project: ${GOOGLE_CLOUD_PROJECT}
+    location: ${BIGQUERY_LOCATION}
+tools:
+  get_child_nutrition_risk:
+    kind: bigquery-sql
+    source: nutrition_bigquery
+    description: Read synthetic nutrition features for an authorized health case review.
+    parameters:
+      - name: child_id
+        type: string
+      - name: purpose
+        type: string
+    statement: SELECT * FROM `nutrition_learning_features.nutrition_training` WHERE child_id = @child_id LIMIT 1
+  get_district_aggregates:
+    kind: bigquery-sql
+    source: nutrition_bigquery
+    description: Read suppressed synthetic district aggregates for aggregate analytics.
+    parameters:
+      - name: purpose
+        type: string
+    statement: SELECT * FROM `nutrition_learning_gold.district_support_summary`
+  get_child_learning_risk:
+    kind: bigquery-sql
+    source: nutrition_bigquery
+    description: Read synthetic learning features for an authorized education case review.
+    parameters:
+      - name: child_id
+        type: string
+      - name: purpose
+        type: string
+    statement: SELECT * FROM `nutrition_learning_features.learning_training` WHERE child_id = @child_id LIMIT 1

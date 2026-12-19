@@ -1,0 +1,10 @@
+.git
+.projectmem
+.codegraph
+.local
+.venv
+__pycache__
+*.py[cod]
+data/generated
+tests
+.pytest_cache

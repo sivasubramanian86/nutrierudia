@@ -1,0 +1,11 @@
+{
+  "environment": "local",
+  "cloud_project": null,
+  "labs": {
+    "data_science": "template",
+    "knowledge_catalog": "local_bundle",
+    "lakehouse": "template",
+    "alloydb": "local_sqlite_demo",
+    "multi_agent_app": "local_adk_source"
+  }
+}

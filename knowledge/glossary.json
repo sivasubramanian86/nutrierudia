@@ -1,0 +1,97 @@
+{
+  "context_set": "nutrition-learning-context",
+  "dataset_name": "NutritionLearning",
+  "last_reviewed": "2026-12-19",
+  "entries": [
+    {
+      "term": "Stunting",
+      "definition": "A low height-for-age measure under an applicable child growth reference. It differs from wasting and underweight.",
+      "source_document": "sources/child_growth_indicators.md",
+      "source_url": "https://apps.who.int/nutrition/landscape/help.aspx?helpid=391&lang=EN",
+      "owner": "Health data steward",
+      "last_reviewed": "2026-12-19",
+      "constraints": "Do not diagnose from this synthetic dataset. Apply age- and sex-appropriate references only after clinical review."
+    },
+    {
+      "term": "Wasting",
+      "definition": "A low weight-for-height measure under an applicable child growth reference; it is distinct from stunting and underweight.",
+      "source_document": "sources/child_growth_indicators.md",
+      "source_url": "https://apps.who.int/nutrition/landscape/help.aspx?helpid=391&lang=EN",
+      "owner": "Health data steward",
+      "last_reviewed": "2026-12-19",
+      "constraints": "Do not diagnose from this synthetic dataset."
+    },
+    {
+      "term": "Underweight",
+      "definition": "A low weight-for-age measure under an applicable child growth reference. It can reflect wasting, stunting, or both.",
+      "source_document": "sources/child_growth_indicators.md",
+      "source_url": "https://apps.who.int/nutrition/landscape/help.aspx?helpid=391&lang=EN",
+      "owner": "Health data steward",
+      "last_reviewed": "2026-12-19",
+      "constraints": "Keep the weight-for-age signal separate from height-for-age and weight-for-height."
+    },
+    {
+      "term": "Anaemia",
+      "definition": "A condition involving a low red-cell count or haemoglobin concentration, assessed against applicable clinical thresholds.",
+      "source_document": "sources/anaemia.md",
+      "source_url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+      "owner": "Health data steward",
+      "last_reviewed": "2026-12-19",
+      "constraints": "Haemoglobin alone does not identify cause. Never equate anaemia with iron deficiency."
+    },
+    {
+      "term": "Chronic Absenteeism",
+      "definition": "Repeated absence measured over a stated period using a jurisdiction-approved threshold; this project does not set a real-world threshold.",
+      "source_document": "context_rules.md",
+      "source_url": "",
+      "owner": "Education data steward",
+      "last_reviewed": "2026-12-19",
+      "constraints": "State the period, denominator, and policy source. Do not reuse a threshold across jurisdictions without review."
+    },
+    {
+      "term": "Learning Poverty",
+      "definition": "The World Bank and UNESCO UIS measure combines schooling deprivation and learning deprivation; it is not a synonym for low marks.",
+      "source_document": "sources/learning_poverty.md",
+      "source_url": "https://www.worldbank.org/en/brief/2021/07/01/learning-poverty-measure",
+      "owner": "Education data steward",
+      "last_reviewed": "2026-12-19",
+      "constraints": "The synthetic proficiency flag is not a validated learning-poverty measure."
+    },
+    {
+      "term": "Out-of-School",
+      "definition": "A child in the official age range for a specified education level who is not enrolled at the reference time.",
+      "source_document": "sources/enrollment_terms.md",
+      "source_url": "https://databrowser.uis.unesco.org/resources/glossary/3152",
+      "owner": "Education data steward",
+      "last_reviewed": "2026-12-19",
+      "constraints": "Do not infer dropout or never-enrolled status from a current out-of-school observation."
+    },
+    {
+      "term": "Dropout",
+      "definition": "A recorded exit from an education programme before completion; it is distinct from never enrolled and from temporary absence.",
+      "source_document": "sources/enrollment_terms.md",
+      "source_url": "https://connect.unevoc.unesco.org/home/TVETipedia+Glossary/lang=en/show=term/lang=en/term=Education+dropout",
+      "owner": "Education data steward",
+      "last_reviewed": "2026-12-19",
+      "constraints": "Require enrollment history and the applicable official definition."
+    },
+    {
+      "term": "Scheme Eligibility",
+      "definition": "A result of applying a current, authoritative scheme rule set to its required facts at a stated effective date.",
+      "source_document": "context_rules.md",
+      "source_url": "",
+      "owner": "Scheme policy owner",
+      "last_reviewed": "2026-12-19",
+      "constraints": "Every NutritionLearning scheme rule is synthetic. It cannot establish real eligibility or justify denial."
+    },
+    {
+      "term": "Consent Scope",
+      "definition": "The declared purpose and data domain a person authorized, with validity, withdrawal, and actor checks applied before access.",
+      "source_document": "context_rules.md",
+      "source_url": "",
+      "owner": "Privacy steward",
+      "last_reviewed": "2026-12-19",
+      "constraints": "Health authorization never grants education access, or the reverse. Synthetic flags are not legal consent."
+    }
+  ]
+}
