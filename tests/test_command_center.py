@@ -1,8 +1,11 @@
 import os
 import tempfile
 import unittest
+from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
+
+APP_PATH = str(Path(__file__).resolve().parents[1] / "app" / "command_center.py")
 
 
 class CommandCenterTests(unittest.TestCase):
@@ -19,13 +22,13 @@ class CommandCenterTests(unittest.TestCase):
         self._temp.cleanup()
 
     def test_command_center_shows_all_five_lab_sections(self) -> None:
-        app = AppTest.from_file("app/command_center.py", default_timeout=30).run()
+        app = AppTest.from_file(APP_PATH, default_timeout=30).run()
         self.assertEqual([], list(app.exception))
         self.assertEqual(5, len(app.tabs))
         self.assertIn("Five lab concepts, one NutriErudia story", [item.value for item in app.subheader])
 
     def test_synthetic_cohort_populates_dashboard_charts(self) -> None:
-        app = AppTest.from_file("app/command_center.py", default_timeout=60).run()
+        app = AppTest.from_file(APP_PATH, default_timeout=60).run()
         app.button[0].click().run()
         self.assertEqual([], list(app.exception))
         self.assertTrue(any(metric.label == "Synthetic children" for metric in app.metric))
